@@ -1,0 +1,188 @@
+/* === Reset & Khởi tạo môi trường tối thượng === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #030308;
+    background-image: 
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    color: #00ff66; /* Màu xanh terminal nguyên bản */
+    font-family: 'Share Tech Mono', monospace;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    overflow-x: hidden;
+}
+
+/* Hiệu ứng màn hình CRT quét dòng quét động */
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
+    background-size: 100% 4px;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* === Thẻ Profile Thiết kế góc cạnh giả lập Vi mạch === */
+.profile-card {
+    background: #0a0b10;
+    border: 1px solid #1a1d29;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    position: relative;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Góc cắt giả lập cấu trúc cơ khí tương lai (Cyber Notch) */
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    border-width: 0 15px 15px 0;
+    border-style: solid;
+    border-color: transparent #030308 transparent transparent;
+}
+
+.card-glitch-text {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 0.75rem;
+    color: #4a4e69;
+    letter-spacing: 1px;
+}
+
+/* === Hiệu ứng Neon Viền chạy khi di chuột vào (Hover) === */
+.lowgaming-card:hover {
+    border-color: #ff0055;
+    box-shadow: 0 0 30px rgba(255, 0, 85, 0.4), inset 0 0 15px rgba(255, 0, 85, 0.1);
+    transform: scale(1.02);
+}
+
+.obviou-card:hover {
+    border-color: #00f0ff;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.1);
+    transform: scale(1.02);
+}
+
+/* === Tiêu đề Chữ phát sáng (Glow Text) === */
+.profile-card h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.lowgaming-card h1 {
+    color: #ff0055;
+    text-shadow: 0 0 10px #ff0055, 0 0 20px rgba(255, 0, 85, 0.6);
+}
+
+.obviou-card h1 {
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px rgba(0, 240, 255, 0.6);
+}
+
+/* === Danh sách thông số nhân vật (Stats UI) === */
+.intro-title {
+    color: #8f9ba8;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.info-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.info-list li {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid #161923;
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    font-size: 1.05rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+}
+
+/* Thẻ định danh viết tắt (Tag) */
+.info-list .tag {
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    margin-right: 15px;
+    border-radius: 2px;
+    min-width: 70px;
+    text-align: center;
+}
+
+.lowgaming-card .tag { background: rgba(255, 0, 85, 0.2); color: #ff0055; border: 1px solid #ff0055; }
+.obviou-card .tag { background: rgba(0, 240, 255, 0.2); color: #00f0ff; border: 1px solid #00f0ff; }
+
+/* === Nút hành động phong cách Quân sự Viễn tưởng === */
+.btn-youtube {
+    display: block;
+    position: relative;
+    padding: 16px;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    overflow: hidden;
+    transition: all 0.3s;
+    clip-path: polygon(92% 0, 100% 25%, 100% 100%, 8% 100%, 0% 75%, 0 0); /* Vát góc nút */
+}
+
+/* Nút Lowgaming */
+.lowgaming-card .btn-youtube {
+    background: transparent;
+    color: #ff0055;
+    border: 2px solid #ff0055;
+}
+.lowgaming-card .btn-youtube:hover {
+    background: #ff0055;
+    color: #fff;
+    box-shadow: 0 0 25px #ff0055;
+}
+
+/* Nút Obviou */
+.obviou-card .btn-youtube {
+    background: transparent;
+    color: #00f0ff;
+    border: 2px solid #00f0ff;
+}
+.obviou-card .btn-youtube:hover {
+    background: #00f0ff;
+    color: #020205;
+    box-shadow: 0 0 25px #00f0ff;
+}
+
+/* Hiệu ứng nhấp nháy gạch dưới văn bản trên nút */
+.btn-youtube span::after {
+    content: '█';
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
